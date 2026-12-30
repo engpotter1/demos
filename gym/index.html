@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جيم الحديد — أوزان وكارديو في شبين الكوم</title>
+<meta name="description" content="صفحة نموذج لجيم في شبين الكوم: أوزان حرة، أجهزة كارديو، ومدرب متاح.">
+<style>
+  :root{
+    --ink:#1c1917;
+    --body:#4a4038;
+    --muted:#8a7b6e;
+    --teal:#a34a22;
+    --teal-dark:#83380f;
+    --mint:#f8efe7;
+    --soft:#fdf8f4;
+    --line:#ece0d6;
+    --radius:22px;
+    --wa:#1faa59;
+  }
+  html{background:#fffdfa}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden;max-width:100%}
+  body{
+    margin:0;
+    font-family:"Noto Kufi Arabic","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(58% 38% at 80% 2%, rgba(169,118,31,.10) 0%, rgba(169,118,31,0) 70%),
+      radial-gradient(52% 36% at 8% 52%, rgba(169,118,31,.07) 0%, rgba(169,118,31,0) 72%),
+      radial-gradient(46% 30% at 88% 92%, rgba(169,118,31,.055) 0%, rgba(169,118,31,0) 72%),
+      linear-gradient(180deg,rgba(255,252,247,0.500) 0%,rgba(255,252,247,0.540) 6%,rgba(255,252,247,0.573) 12%,rgba(255,252,247,0.602) 18%,rgba(255,252,247,0.631) 24%,rgba(255,252,247,0.658) 30%,rgba(255,252,247,0.685) 36%,rgba(255,252,247,0.710) 42%,rgba(255,252,247,0.736) 48%,rgba(255,252,247,0.761) 54%,rgba(255,252,247,0.785) 60%,rgba(255,252,247,0.809) 66%,rgba(255,252,247,0.833) 72%,rgba(255,252,247,0.856) 78%,rgba(255,252,247,0.879) 84%,rgba(255,252,247,0.902) 90%,rgba(255,252,247,0.925) 96%);
+    background-attachment:fixed;
+    line-height:1.95;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{line-height:1.55;margin:0;letter-spacing:-.2px}
+  h1{font-size:33px;font-weight:800}
+  h2{font-size:25px;font-weight:800}
+  h3{font-size:18px;font-weight:700}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  img{display:block;max-width:100%}
+
+  /* motion: entrance + scroll reveal. nothing over ~600ms, nothing moves text after it settles */
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .anim{animation:rise .56s cubic-bezier(.22,.61,.36,1) both}
+  .d1{animation-delay:.09s}
+  .d2{animation-delay:.17s}
+  .d3{animation-delay:.25s}
+
+  .js .reveal{opacity:0;transform:translateY(18px);
+    transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal.s1{transition-delay:.06s}
+  .js .reveal.s2{transition-delay:.12s}
+  .js .reveal.s3{transition-delay:.18s}
+  .js .reveal.s4{transition-delay:.24s}
+
+  .photo.big{will-change:transform}
+  .js .photo img{transform:scale(1.045);transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+  .js .photo.in img{transform:scale(1)}
+  .btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn-wa:hover{box-shadow:0 16px 32px rgba(36,30,24,.26)}
+  .card{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,25,23,.08)}
+  .card:active{transform:translateY(-1px) scale(.995)}
+  .fab{transition:transform .16s ease,box-shadow .16s ease}
+  .fab:active{transform:scale(.96)}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:14px;padding-block:15px}
+  .mark{
+    width:42px;height:42px;border-radius:13px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--teal),#c08a2e);
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 8px 18px rgba(169,118,31,.22);
+  }
+  .mark svg{width:25px;height:25px}
+  .brand{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+  .brand b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{font-size:12.5px;color:var(--muted)}
+  .nav{margin-inline-start:auto;display:none;gap:26px;font-size:15px;font-weight:600;color:#2b4d55}
+  .nav a:hover{color:var(--teal-dark)}
+  .call{
+    margin-inline-start:auto;display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;font-weight:700;font-size:13px;
+    padding:11px 13px;border-radius:13px;white-space:nowrap;flex:0 0 auto;
+  }
+  .nav + .call{margin-inline-start:0}
+  .call svg{width:20px;height:20px;flex:0 0 auto}
+
+  /* hero */
+  .hero{padding-block:44px 14px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--mint);color:var(--teal-dark);
+    font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:999px;margin-bottom:20px;
+  }
+  .lead{margin-top:16px;font-size:17.5px;color:var(--body);max-width:36ch}
+  .cta{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+  .cta .btn{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 24px;border-radius:16px;font-weight:800;font-size:15.5px;
+    border:1px solid transparent;min-height:56px;
+  }
+  .btn svg{width:21px;height:21px}
+  .btn-wa{background:#241e18;color:#fff;box-shadow:0 12px 24px rgba(36,30,24,.20);border-color:#3a3128}
+  .btn-ghost{background:var(--soft);color:var(--ink);border-color:var(--line)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+  .fact{background:var(--soft);border-radius:16px;padding:15px 16px}
+  .fact b{display:block;font-size:15.5px}
+  .fact span{font-size:13px;color:var(--muted)}
+  .fact:nth-child(3){grid-column:1 / -1}
+
+  /* photos */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+  .photo{position:relative;border-radius:20px;overflow:hidden;background:var(--mint)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo.big{grid-column:1 / -1;aspect-ratio:16/10}
+  .photo.small{aspect-ratio:1/1}
+  .photo figcaption{
+    position:absolute;inset-inline-start:12px;bottom:12px;
+    background:rgba(13,43,51,.62);color:#fff;font-size:12px;font-weight:700;
+    padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  figure{margin:0}
+
+  section{padding-block:48px}
+  .section-head{margin-bottom:22px}
+  .section-head p{color:var(--muted);font-size:15px;margin-top:6px;max-width:52ch}
+
+  .about{background:none;padding-top:18px}
+  .about .wrap{display:grid;gap:16px}
+  .about p{font-size:17px;color:var(--body);max-width:62ch}
+
+  .cards{display:grid;gap:14px}
+  .card{background:var(--soft);border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:flex-start}
+  .ico{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;background:#fff;color:var(--teal-dark);box-shadow:0 4px 12px rgba(28,25,23,.06)}
+  .ico svg{width:24px;height:24px}
+  .card p{font-size:15px;color:var(--muted);margin-top:4px}
+
+  .split{display:grid;gap:16px}
+  .panel{background:var(--soft);border-radius:var(--radius);padding:24px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .row:last-child{border-bottom:0}
+  .row b{font-weight:700}
+  .row span{white-space:nowrap}
+  @media (max-width:430px){
+    .bar{gap:9px;padding-block:12px}
+    .mark{width:38px;height:38px;border-radius:12px}
+    .mark svg{width:22px;height:22px}
+    .brand b{font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand span{display:none}
+    .call{padding:10px 11px;border-radius:12px;gap:7px;font-size:12.5px}
+    .call svg{width:17px;height:17px}
+    .call .call-txt{display:inline}
+    .facts{grid-template-columns:1fr;gap:8px}
+    .fact{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 14px}
+    .fact b{font-size:14.5px;white-space:normal}
+    .fact span{font-size:12.5px;text-align:left;white-space:nowrap}
+    .fact:nth-child(3){grid-column:auto}
+    .row{flex-direction:column;gap:2px;padding:11px 0}
+    .row b{font-size:15.5px}
+    .row span{white-space:normal}
+    footer{padding-top:28px}
+  }
+  @media (min-width:376px) and (max-width:430px){
+    .brand b{font-size:13.5px}
+  }
+  .open{color:var(--teal-dark);font-weight:700}
+  .closed{color:#b1442f;font-weight:700}
+  .loc p{font-size:15.5px;color:var(--body);margin-bottom:16px}
+  .mapfig{position:relative;border-radius:16px;overflow:hidden;margin:0 0 8px;background:var(--mint);border:1px solid var(--line)}
+  .mapfig{min-height:200px}
+  .mapfig iframe{display:block;width:100%;height:200px;border:0;background:var(--mint)}
+  .mapcredit{margin:0 0 16px;font-size:12px;color:var(--muted)}
+  .mapcredit a{text-decoration:underline}
+  .mapfig img{width:100%;height:170px;object-fit:cover}
+  .addrcard{background:#fff;border-radius:16px;padding:6px 16px;margin-bottom:16px}
+  .addrrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--body)}
+  .addrrow:last-child{border-bottom:0}
+  .addrrow svg{width:20px;height:20px;color:var(--teal-dark);flex:0 0 auto}
+  .mapfig span{
+    position:absolute;bottom:6px;inset-inline-start:8px;direction:ltr;
+    font-size:9.5px;font-weight:600;color:#3f6067;background:rgba(255,255,255,.86);
+    padding:1px 6px;border-radius:5px;
+  }
+
+  footer{background:var(--ink);color:#c9dedb;padding:34px 0 104px;margin-top:16px}
+  footer .wrap{display:grid;gap:12px}
+  footer b{color:#fff;font-size:16px}
+  footer p{font-size:14px}
+  .credits{font-size:11.5px;color:#8fb0ac;line-height:1.9}
+  .sample{margin-top:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;color:#a8c5c1}
+
+  .fab{
+    position:fixed;inset-inline-start:18px;bottom:18px;z-index:30;
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--wa);color:#fff;font-weight:800;font-size:14.5px;
+    padding:14px 20px;border-radius:999px;box-shadow:0 14px 28px rgba(31,170,89,.3);
+  }
+  .fab svg{width:21px;height:21px}
+
+  @media (min-width:820px){
+    body{font-size:18px;line-height:2}
+    h1{font-size:52px}
+    h2{font-size:32px}
+    h3{font-size:19px}
+    .nav{display:flex}
+    .hero{padding-block:74px 44px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+    .photos{margin-top:0;grid-template-columns:1fr 1fr}
+    .photo.big{aspect-ratio:16/11}
+    .cta{flex-direction:row}
+    .cta .btn{width:auto}
+    .facts{grid-template-columns:repeat(3,1fr);margin-top:36px}
+    .fact:nth-child(3){grid-column:auto}
+    section{padding-block:76px}
+    .cards{grid-template-columns:1fr 1fr;gap:16px}
+    .about .wrap{grid-template-columns:.6fr 1.4fr;gap:48px;align-items:start}
+    .split{grid-template-columns:1fr 1fr;gap:20px}
+    .fab{inset-inline-start:auto;inset-inline-end:26px;bottom:26px}
+    footer{padding-bottom:96px}
+  }
+
+  /* hero entrance waits for the curtain */
+  .js:not(.hero-run) .anim{animation:none;opacity:0}
+
+  /* cinematic intro (created by the script only) */
+  html.intro-on{overflow:hidden}
+  .intro{position:fixed;inset:0;z-index:120;background:#000;overflow:hidden}
+  .intro-half{position:absolute;top:0;bottom:0;width:50.4%;background:#000;will-change:transform;
+    transition:transform .62s cubic-bezier(.16,1,.3,1),filter .62s cubic-bezier(.16,1,.3,1)}
+  .intro-half.l{left:0;transform-origin:left center}
+  .intro-half.r{right:0;transform-origin:right center}
+  .intro.open .intro-half.l{transform:translate3d(-101%,0,0) scale(1.03);filter:blur(3px)}
+  .intro.open .intro-half.r{transform:translate3d(101%,0,0) scale(1.03);filter:blur(3px)}
+  .intro-stage{position:absolute;inset:0;display:grid;place-items:center;
+    transition:opacity .3s ease-out}
+  .intro.open .intro-stage{opacity:0}
+  .intro-inner{position:relative;display:grid;justify-items:center;gap:18px;padding:0 26px;text-align:center}
+  .intro-glow{position:absolute;top:50%;left:50%;width:300px;height:300px;margin:-150px 0 0 -150px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(192,138,46,.12) 0%,rgba(192,138,46,.04) 38%,rgba(192,138,46,0) 68%);
+    opacity:0;transform:scale(.86);animation:glowIn 1.5s cubic-bezier(.16,1,.3,1) .05s forwards}
+  @keyframes glowIn{to{opacity:1;transform:scale(1.06)}}
+  .intro-namewrap{position:relative;display:block}
+  .intro-lines{display:block;font-size:44px;font-weight:800;line-height:1.16;color:#fff;letter-spacing:-.02em}
+  .intro-lines .mask{display:block;overflow:hidden;padding-block:.04em}
+  .intro-lines .line{display:block;transform:translateY(112%);
+    animation:lineUp .95s cubic-bezier(.16,1,.3,1) forwards}
+  .intro-lines .mask:nth-child(1) .line{animation-delay:.22s}
+  .intro-lines .mask:nth-child(2) .line{animation-delay:.34s}
+  @keyframes lineUp{to{transform:translateY(0)}}
+  .intro-sweep{position:absolute;inset:0;display:block;font-size:44px;font-weight:800;line-height:1.16;
+    letter-spacing:-.02em;color:transparent;pointer-events:none;
+    background-image:linear-gradient(100deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 56%);
+    background-size:280% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;
+    opacity:0;animation:sweep 1.15s cubic-bezier(.33,0,.67,1) 1.15s 1 forwards}
+  @keyframes sweep{0%{opacity:1;background-position:135% 0}90%{opacity:1;background-position:-35% 0}100%{opacity:0;background-position:-35% 0}}
+  .intro-rule{display:block;width:0;height:1px;background:rgba(192,138,46,.85);
+    animation:ruleDraw .42s cubic-bezier(.16,1,.3,1) 1.02s forwards}
+  @keyframes ruleDraw{to{width:118px}}
+  .intro-sub{font-size:13.5px;color:#b9a99a;opacity:0;transform:translateY(6px);letter-spacing:.02em;
+    animation:subIn .55s cubic-bezier(.16,1,.3,1) 1.2s forwards}
+  @keyframes subIn{to{opacity:1;transform:none}}
+  @media (min-width:820px){
+    .intro-lines,.intro-sweep{font-size:84px}
+    .intro-glow{width:660px;height:660px;margin:-330px 0 0 -330px;
+      background:radial-gradient(circle,rgba(192,138,46,.12) 0%,rgba(192,138,46,.04) 38%,rgba(192,138,46,0) 68%)}
+    .intro-sub{font-size:15px}
+  }
+
+  /* vertical rhythm + one heading treatment everywhere */
+  section{padding-block:60px}
+  .hero{padding-block:52px 40px}
+  .section-head{margin-bottom:26px}
+  .section-head h2,.panel h2{position:relative;padding-top:16px}
+  .section-head h2::before,.panel h2::before{content:"";position:absolute;top:0;inset-inline-start:0;
+    width:34px;height:3px;border-radius:2px;background:var(--teal);opacity:.9}
+  @media (min-width:820px){
+    section{padding-block:96px}
+    .hero{padding-block:92px 56px}
+    .intro-name{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>
+    </div>
+    <div class="brand"><b>جيم الحديد</b><span>شبين الكوم — المنوفية</span></div>
+    <nav class="nav">
+      <a href="#services">البرامج</a>
+      <a href="#about">عن الجيم</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a class="call" href="https://wa.me/201013955716?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.2l1.4 3.6-1.7 1.3a11 11 0 0 0 5.1 5.1l1.3-1.7 3.6 1.4v2.2c0 1.4-1.2 2.5-2.6 2.3C9.8 16.9 7.1 14.2 6 6.1 5.8 4.7 5.2 3.5 6.6 3.5Z"/></svg>
+      <span class="call-txt">احجز حصة</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <span class="kicker anim">مفتوح من ٦ الصبح</span>
+      <h1 class="anim d1">قوة تتبني بالتمرين مش بالكلام</h1>
+      <p class="lead anim d2">جيم في شبين الكوم فيه أوزان حرة وأجهزة كارديو، ومدرب بيقف معاك في التمرين. بتبدأ بإحماء وتنتهي بتمدد، والجهاز بيبقى فاضي لأن العدد محدود.</p>
+      <div class="cta anim d3">
+        <a class="btn btn-wa" href="https://wa.me/201013955716?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.6 2.9.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.1-.4-.2Z"/></svg>
+          احجز حصة على واتساب
+        </a>
+        <a class="btn btn-ghost" href="#services">شوف البرامج</a>
+      </div>
+      <div class="facts">
+        <div class="fact reveal s1"><b>٦ ص – ١٢ م</b><span>السبت إلى الخميس</span></div>
+        <div class="fact reveal s2"><b>أوزان حرة وكارديو</b><span>أجهزة متاحة</span></div>
+        <div class="fact reveal s3"><b>شبين الكوم</b><span>شارع الجيش</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>عن الجيم</h2>
+      </div>
+      <div class="reveal s1">
+        <p>جيم الحديد جيم صغير في شبين الكوم، الدخول فيه بمواعيد عشان محدش يستنى على جهاز. المدرب بيقف معاك أول حصة ويظبط الخطة على حسب هدفك.</p>
+        <p style="margin-top:14px">فيه أوزان حرة وأجهزة كارديو ومكان للتمدد. مفيش اشتراك طويل إجباري: بتجرب الأول، وبعدها تقرر.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>البرامج</h2>
+        <p>ثلاثة برامج أساسية، وأي حاجة تانية بنتكلم فيها في الجيم.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal s1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></div>
+          <div><h3>أوزان حرة</h3><p>بار ودامبل وأوزان، ومدرب يظبط الوزن والتكنيك من أول حصة.</p></div>
+        </div>
+        <div class="card reveal s2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m7 21 3-6 3 2 1 4M9 9l3-2 3 3 3 1"/></svg></div>
+          <div><h3>كارديو</h3><p>مشاية ودراجة وأجهزة كارديو للتحمل وحرق الدهون.</p></div>
+        </div>
+        <div class="card reveal s3">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2 1.4-3.4 3.4-3.4"/></svg></div>
+          <div><h3>حصص وتمدد</h3><p>حصص مجموعات صغيرة، وإحماء وتمدد قبل وبعد التمرين.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap split">
+      <div class="panel reveal">
+        <h2 style="margin-bottom:12px">مواعيد العمل</h2>
+        <div class="row reveal s1"><b>السبت — الأربعاء</b><span class="open">من ١١:٠٠ ص إلى ٩:٠٠ م</span></div>
+        <div class="row reveal s2"><b>الخميس</b><span class="open">من ١١:٠٠ ص إلى ٦:٠٠ م</span></div>
+        <div class="row reveal s3"><b>الجمعة</b><span class="closed">مغلق</span></div>
+        <div class="row reveal s4"><b>الحالات المستعجلة</b><span>اتصل قبل الحضور</span></div>
+      </div>
+      <div class="panel loc reveal s1" id="location">
+        <h2 style="margin-bottom:12px">الموقع</h2>
+        <p>شبين الكوم، المنوفية — الدور الأول، فوق الصيدلية، على بعد دقيقتين من ميدان شرف.</p>
+        <figure class="mapfig">
+          <iframe title="خريطة موقع العيادة في شبين الكوم" src="https://www.openstreetmap.org/export/embed.html?bbox=31.0000%2C30.5480%2C31.0200%2C30.5620&amp;layer=mapnik&amp;marker=30.5550%2C31.0100" loading="lazy" width="600" height="220" style="border:0"></iframe>
+        </figure>
+        <p class="mapcredit">الخريطة: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمو OpenStreetMap</a></p>
+        <div class="addrcard">
+          <div class="addrrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>شبين الكوم، المنوفية — الدور الأول، فوق الصيدلية</span></div>
+          <div class="addrrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg><span>على بعد دقيقتين من ميدان شرف</span></div>
+        </div>
+        <a class="btn btn-ghost" style="width:100%" href="https://maps.google.com/?q=Shebin+El+Kom">افتح الموقع على خرائط جوجل</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>جيم الحديد</b>
+    <p>شبين الكوم، المنوفية — للحجز: <span dir="ltr">0101 395 5716</span></p>
+    <p>المواعيد: السبت — الخميس، من ٦ صباحًا.</p>
+    <p class="credits">صفحة بلا صور: كل الشكل مبني على التنسيق والخط.</p>
+    <p class="sample">هذه صفحة تجريبية من إعداد حمزة ناشي لعرض شكل الصفحة الواحدة. الاسم والأرقام والمواعيد للعرض فقط، وليست لجيم حقيقي.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201013955716?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.6 2.9.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.1-.4-.2Z"/></svg>
+  واتساب
+</a>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  d.classList.add('js');
+  function hero(){ d.classList.add('hero-run'); }
+
+  var seen=false;
+  try{ seen = sessionStorage.getItem('introDone')==='1'; }catch(e){ seen=false; }
+
+  if(seen){ hero(); }
+  else {
+    var ov=document.createElement('div');
+    ov.className='intro';
+    ov.innerHTML='<div class="intro-half l"></div><div class="intro-half r"></div>'+
+      '<div class="intro-stage"><div class="intro-inner">'+
+      '<span class="intro-glow"></span>'+
+      '<span class="intro-namewrap"><span class="intro-lines">'+
+      '<span class="mask"><span class="line">جيم</span></span>'+
+      '<span class="mask"><span class="line">الحديد</span></span></span>'+
+      '<span class="intro-sweep" aria-hidden="true"><span class="mask"><span class="line">جيم</span></span><span class="mask"><span class="line">الحديد</span></span></span></span>'+
+      '<span class="intro-rule"></span>'+
+      '<span class="intro-sub">أوزان وكارديو — شبين الكوم</span>'+
+      '</div></div>';
+    document.body.appendChild(ov);
+    d.classList.add('intro-on');
+    var done=false, t1=null, t2=null;
+    function end(){
+      if(done) return; done=true;
+      clearTimeout(t1); clearTimeout(t2);
+      try{ sessionStorage.setItem('introDone','1'); }catch(e){}
+      d.classList.remove('intro-on');
+      ov.classList.add('open');
+      hero();
+      t2=setTimeout(function(){ if(ov.parentNode){ ov.parentNode.removeChild(ov); } },700);
+    }
+    ov.addEventListener('click',end);
+    ov.addEventListener('touchstart',end,{passive:true});
+    t1=setTimeout(end,2400);
+  }
+
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  [].forEach.call(document.querySelectorAll('.reveal,.photo'),function(el){ io.observe(el); });
+  var big=document.querySelector('.photo.big'), tick=false;
+  function par(){ tick=false; if(!big) return;
+    var y=window.pageYOffset||0, t=Math.max(-9,Math.min(9,y*0.018));
+    big.style.transform='translate3d(0,'+t.toFixed(1)+'px,0)';
+  }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(par); } },{passive:true});
+  par();
+})();
+</script>
+</body>
+</html>
